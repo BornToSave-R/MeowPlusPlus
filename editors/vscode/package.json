@@ -1,7 +1,7 @@
 {
   "name":"meowplusplus","displayName":"Meow++ · 猫猫编程语言",
   "description":"Meow++ syntax, completions, diagnostics and run command.",
-  "publisher":"meowplusplus","version":"1.0.3","icon":"icon.png","license":"MIT",
+  "publisher":"meowplusplus","version":"1.0.4","icon":"icon.png","license":"MIT",
   "engines":{"vscode":"^1.85.0"},"categories":["Programming Languages"],
   "main":"./extension.js","activationEvents":["onLanguage:meowpp"],
   "capabilities":{"untrustedWorkspaces":{"supported":false}},

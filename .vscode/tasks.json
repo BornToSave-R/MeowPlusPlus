@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MPP：编译并运行当前 .meow",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/run_meow.py",
+        "${file}"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$uv = Join-Path $env:USERPROFILE '.local/bin/uv.exe'; if (Test-Path -LiteralPath $uv) { & $uv run --no-project --offline --no-cache tools/run_meow.py $env:MPP_FILE } elseif (Get-Command py -ErrorAction SilentlyContinue) { py -3 tools/run_meow.py $env:MPP_FILE } else { python tools/run_meow.py $env:MPP_FILE }; exit $LASTEXITCODE"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "dedicated"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MPP_FILE": "${file}"
+        }
+      }
+    },
+    {
+      "label": "MPP：运行 Hello World 示例",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/run_meow.py",
+        "${workspaceFolder}/examples/hello.meow"
+      ],
+      "windows": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-NonInteractive",
+          "-Command",
+          "$uv = Join-Path $env:USERPROFILE '.local/bin/uv.exe'; if (Test-Path -LiteralPath $uv) { & $uv run --no-project --offline --no-cache tools/run_meow.py $env:MPP_FILE } elseif (Get-Command py -ErrorAction SilentlyContinue) { py -3 tools/run_meow.py $env:MPP_FILE } else { python tools/run_meow.py $env:MPP_FILE }; exit $LASTEXITCODE"
+        ]
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true,
+        "panel": "dedicated"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MPP_FILE": "${workspaceFolder}/examples/hello.meow"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+int main() {
+    int 猫猫年龄 = 3 ;
+    int 次数 = 0 ;
+
+    if (猫猫年龄 >= 3) {
+        std::cout << "成年猫猫（至少在这个程序里）" << std::endl ;
+    } else {
+        std::cout << "小猫咪" << std::endl ;
+    }
+
+    while (次数 < 3) {
+        std::cout << "喵！" << std::endl ;
+        次数 ++ ;
+    }
+
+    return 0 ;
+}

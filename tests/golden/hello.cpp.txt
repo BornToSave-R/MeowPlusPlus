@@ -1,0 +1,22 @@
+namespace cat {
+
+    class Cat {
+    public:
+        std::string 问候对象 ;
+
+        Cat(std::string 新问候对象) {
+            (*this).问候对象 = 新问候对象 ;
+        }
+
+        void 喵喵叫() {
+            std::cout << "你好，" << 问候对象
+                << "！喵～" << std::endl ;
+        }
+    } ;
+}
+
+int main() {
+    cat::Cat 小猫 = cat::Cat("世界") ;
+    小猫.喵喵叫() ;
+    return 0 ;
+}

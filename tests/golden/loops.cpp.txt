@@ -1,0 +1,8 @@
+int main() {
+    int 总和 = 0 ;
+    for (int i = 0 ; i < 5 ; i ++) {
+        总和 += i ;
+    }
+    std::cout << "总和 = " << 总和 << std::endl ;
+    return 0 ;
+}

@@ -1,6 +1,6 @@
-# Meow++ · MPP
+![Meow++ · 逻辑是骨架，可爱是灵魂。](assets/banner.png)
 
-**逻辑是骨架，可爱是灵魂。**
+# Meow++ · MPP
 
 喵！如果一只猫来写 Hello World，它会在句末敲分号，还是叫一声「嗷」？
 

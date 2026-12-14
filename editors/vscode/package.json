@@ -1,12 +1,12 @@
 {
   "name":"meowplusplus","displayName":"Meow++ · 猫猫编程语言",
   "description":"Meow++ syntax, completions, diagnostics and run command.",
-  "publisher":"meowplusplus","version":"1.0.2","license":"MIT",
+  "publisher":"meowplusplus","version":"1.0.3","icon":"icon.png","license":"MIT",
   "engines":{"vscode":"^1.85.0"},"categories":["Programming Languages"],
   "main":"./extension.js","activationEvents":["onLanguage:meowpp"],
   "capabilities":{"untrustedWorkspaces":{"supported":false}},
   "contributes":{
-    "languages":[{"id":"meowpp","aliases":["Meow++","MPP"],"extensions":[".meow"],"configuration":"./language.json"}],
+    "languages":[{"id":"meowpp","aliases":["Meow++","MPP"],"extensions":[".meow"],"configuration":"./language.json","icon":{"light":"./file.svg","dark":"./file.svg"}}],
     "grammars":[{"language":"meowpp","scopeName":"source.meowpp","path":"./grammar.json"}],
     "commands":[{"command":"meowpp.run","title":"Meow++: 运行当前文件","icon":"$(play)"}],
     "menus":{"editor/title":[{"command":"meowpp.run","when":"resourceLangId == meowpp && isWorkspaceTrusted","group":"navigation"}]},

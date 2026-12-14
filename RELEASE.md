@@ -2,7 +2,7 @@
 
 ## RC2 验证范围
 
-RC1 的外部复核覆盖 macOS。RC2 需重新验证各平台。VS Code 扩展使用独立版本 1.0.2，包含 RC2 编译器，未在 Marketplace 发布。
+RC1 的外部复核覆盖 macOS。RC2 需重新验证各平台。RC2 随附 VS Code 扩展 1.0.2。当前源码可构建带有猫猫图标的 1.0.3，未在 Marketplace 发布。
 
 ## 试跑一圈喵！
 

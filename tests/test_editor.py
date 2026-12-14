@@ -27,6 +27,10 @@ class EditorPackage(unittest.TestCase):
                 ElementTree.fromstring(archive.read("[Content_Types].xml"))
                 for name in ("package.json","grammar.json","language.json","TOKENS.json"):
                     json.loads(archive.read("extension/"+name))
+                meta = json.loads(archive.read("extension/package.json"))
+                self.assertTrue(archive.read("extension/"+meta["icon"]).startswith(b"\x89PNG"))
+                for icon in meta["contributes"]["languages"][0]["icon"].values():
+                    ElementTree.fromstring(archive.read("extension/"+icon.removeprefix("./")))
                 archive.extractall(root)
             for name,expected in [("count",None),("broken_missing_semicolon","E1007")]:
                 output = subprocess.check_output(

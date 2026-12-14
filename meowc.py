@@ -978,10 +978,17 @@ def render_diagnostic(d: Diagnostic, filename: str, source: str, mood="cute"):
     print(f"  {d.detail}",file=sys.stderr)
 
 def find_compiler(requested):
-    candidates=[requested] if requested else ["clang++","g++","c++"]
+    candidates = ["clang++", "g++", "c++"]
+    if os.name == "nt":
+        # Match the STL configured by the Visual Studio developer shell.
+        if os.environ.get("VSCMD_VER") or os.environ.get("VCToolsInstallDir"):
+            candidates.insert(0, "cl")
+        else:
+            candidates.append("cl")
+    if requested:
+        candidates = [requested]
     for c in candidates:
         if c and shutil.which(c): return [shutil.which(c)]
-    if os.name=="nt" and not requested and shutil.which("cl"): return [shutil.which("cl")]
     return None
 
 def main():

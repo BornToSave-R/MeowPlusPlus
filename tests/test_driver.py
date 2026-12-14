@@ -66,3 +66,12 @@ class Driver(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, proc.stderr)
         env = dict(os.environ, PATH=os.environ['SystemRoot'] + r'\System32')
         self.assertEqual(subprocess.run([str(self.out)], env=env).returncode, 0)
+
+
+class CompilerSelection(unittest.TestCase):
+    def test_developer_shell_preference(self):
+        from unittest.mock import patch
+        import meowc
+        with patch.object(meowc.os, "name", "nt"), patch.dict(os.environ, {"VSCMD_VER":"18"}), patch.object(shutil, "which", side_effect=lambda name: name):
+            self.assertEqual(meowc.find_compiler(None), ["cl"])
+            self.assertEqual(meowc.find_compiler("clang++"), ["clang++"])
